@@ -1,0 +1,16 @@
+# Ignore artifacts:
+build
+coverage
+node_modules
+assets
+public
+package-lock.json
+package.json
+components.json
+eslint.config.js
+jsconfig.json
+vite.config.js
+README.md
+src/index.css
+src/app.css
+.gitignore
