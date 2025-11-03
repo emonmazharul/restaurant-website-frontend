@@ -15,7 +15,7 @@ const Sidebar = ({ currentDataType, setCurrentDataType }) => {
   ];
 
   return (
-    <div className="w-56 bg-white border-r shadow-sm flex flex-col p-4 space-y-3">
+    <div className="w-56 bg-white dark:bg-neutral-900 border-r shadow-sm flex flex-col p-4 space-y-3">
       <h2 className="text-lg font-bold mb-4">🍴 Admin Panel</h2>
       {buttons.map((btn) => (
         <Button

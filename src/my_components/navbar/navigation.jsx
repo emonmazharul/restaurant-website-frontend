@@ -3,6 +3,7 @@ import { useContext, useState } from "react";
 import { DataContext } from "../../context/context";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ModeToggle } from "./theme_toggle";
 
 export function Navigation() {
   const { user } = useContext(DataContext);
@@ -12,7 +13,7 @@ export function Navigation() {
     <header className="border-b bg-background">
       <div className="max-w-[1200px] mx-auto flex items-center justify-between px-4 sm:px-6 md:px-8 py-4 relative">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2 hover:text-orange-500">
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
             Anwar&apos;s
           </h1>
@@ -20,35 +21,36 @@ export function Navigation() {
 
         {/* Desktop & Tablet Navigation */}
         <nav className="hidden md:flex gap-6 lg:gap-8 text-sm lg:text-base font-medium text-foreground">
-          <Link to="/" className="hover:underline underline-offset-4">
+          <Link to="/" className="hover:underline hover:text-orange-500 underline-offset-4">
             Home
           </Link>
-          <Link to="/menu" className="hover:underline underline-offset-4">
+          <Link to="/menu" className="hover:underline hover:text-orange-500 underline-offset-4">
             Menu
           </Link>
           <a
             href="/#reservations"
-            className="hover:underline underline-offset-4"
+            className="hover:underline hover:text-orange-500 underline-offset-4"
           >
             Reservations
           </a>
-          <a href="/#contact" className="hover:underline underline-offset-4">
+          <a href="/#contact" className="hover:underline hover:text-orange-500 underline-offset-4">
             Contact
           </a>
           {user.isAuthenticated === false ? (
             <>
-              <Link to="/login" className="hover:underline underline-offset-4">
+              <Link to="/login"  className="hover:underline hover:text-orange-500 underline-offset-4">
                 Login
               </Link>
-              <Link to="/signup" className="hover:underline underline-offset-4">
+              <Link to="/signup" className="hover:underline hover:text-orange-500 underline-offset-4">
                 Sign up
               </Link>
             </>
           ) : (
-            <Link to="/profile" className="hover:underline underline-offset-4">
+            <Link to="/profile" className="hover:underline hover:text-orange-500 underline-offset-4">
               Hi {user.data.fullName}
             </Link>
           )}
+          <ModeToggle/>
         </nav>
 
         {/* Hamburger (mobile only) */}
@@ -69,7 +71,7 @@ export function Navigation() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden absolute top-[64px] left-0 w-full bg-background border-t shadow-lg z-50"
+            className="md:hidden absolute top-16 left-0 w-full bg-background border-t shadow-lg z-50"
           >
             <div className="flex flex-col items-center gap-5 py-6 text-base font-medium text-foreground">
               <Link

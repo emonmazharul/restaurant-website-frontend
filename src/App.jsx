@@ -12,6 +12,9 @@ import AdminLoginPage from "./pages/adminLogin";
 import { NotFoundPage } from "./my_components/404/notFound";
 import OrderSuccess from "./pages/orderSuccess";
 import OrderFailed from "./pages/orderFailed";
+import ForgetPassword from "./pages/forgetPassword";
+import ResetPassword from "./pages/resetPassword";
+
 
 function App() {
   return (
@@ -29,6 +32,8 @@ function App() {
         <Route path="/order-success" element={<OrderSuccess />} />
         <Route path="/order-failed" element={<OrderFailed />} />
         <Route path="*" element={<NotFoundPage />} />
+        <Route path="/forget-password" element={<ForgetPassword/>}/>
+        <Route path="/reset-password/:resetToken" element={<ResetPassword/>}/>
       </Routes>
       <Footer />
     </Router>

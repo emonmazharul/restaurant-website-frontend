@@ -18,5 +18,7 @@ export const urlRoutes = {
     signUpUrl: url + `/user`,
     logoutUrl: url + `/user/logout`,
     reservationUrl: url + `/reservation`,
+    forgetPassword: url + `/user/forget-password`,
+    resetPassword: url + `/user/reset-password`,
   },
 };

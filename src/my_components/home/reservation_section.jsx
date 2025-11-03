@@ -39,7 +39,7 @@ export function Reservations() {
       return;
     }
     setSuccess(response.message);
-    socket.emit("newReservation", reservation); // API call or action
+    // socket.emit("newReservation", reservation); // API call or action
     setBtnText("Book Now");
   };
 

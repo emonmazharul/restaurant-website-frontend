@@ -14,7 +14,7 @@ export default function OrderSuccess() {
             <CheckCircle2 className="w-20 h-20 text-green-600" />
           </div>
 
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-500 mb-2">
             Order Placed Successfully!
           </h1>
 

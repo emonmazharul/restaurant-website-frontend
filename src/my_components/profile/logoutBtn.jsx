@@ -9,13 +9,7 @@ export function LogoutBtn({ logoutUser }) {
   };
   return (
     <div className="text-center mx-auto mt-6 md:mt-10">
-      <Button
-        variant="outline"
-        className="txt-xl md:text-2xl px-6 py-4 text-red-600"
-        onClick={handleLogOut}
-      >
-        Logout
-      </Button>
+      <Button variant="primary" className="dark:bg-red-700 bg-red-300 hover:border hover:scale-105" onClick={handleLogOut}>Logout</Button>
     </div>
   );
 }

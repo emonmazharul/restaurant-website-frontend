@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 import { Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { MinimumOrderAlert } from "./orderAlert";
@@ -9,8 +10,9 @@ export function Cart({
   deleteItemFromCart,
   cartTotal,
 }) {
+  const navigate = useNavigate();
   return (
-    <div className="lg:w-2/6 border rounded-2xl shadow-lg p-4 mt-4 lg:mt-0 lg:sticky lg:top-6 bg-white">
+    <div className="lg:w-2/6 border rounded-2xl shadow-lg p-4 mt-4 lg:mt-0 lg:sticky lg:top-6 bg-white dark:bg-black">
       <h2 className="text-2xl font-bold pb-2">Your Cart</h2>
       <div className="space-y-3 max-h-[70vh] overflow-y-auto">
         {cart.length === 0 ? (
@@ -46,7 +48,7 @@ export function Cart({
                 </div>
               </div>
               <div className="flex flex-col items-end">
-                <span className="text-cyan-800 font-semibold">
+                <span className="text-cyan-800 dark:text-cyan-300 font-semibold">
                   £{(item.quantity * item.price).toFixed(2)}
                 </span>
                 <Button
@@ -63,20 +65,20 @@ export function Cart({
         )}
       </div>
       {cartTotal < miniumOrder && <MinimumOrderAlert />}
-      <Link
-        to="/checkout"
-        className="border border-orange-100 shadow-sm bg-orange-50 rounded-lg p-4 mt-4 flex items-center justify-between"
+      <div
+        className="border border-orange-100 shadow-sm bg-orange-50 dark:bg-orange-100 rounded-lg p-4 mt-4 flex items-center justify-between"
       >
-        <p className="font-semibold text-lg text-orange-900">
+        <p className="font-semibold text-lg dark:text-orange-700 text-orange-900">
           Total: £{cartTotal.toFixed(2)}
         </p>
         <Button
+          onClick={() => navigate('/checkout')}
           disabled={cartTotal < miniumOrder}
-          className="rounded-full px-5 bg-orange-700 hover:bg-orange-900 text-white"
+          className="rounded-full px-5 bg-orange-700 dark:bg-orange-600  hover:bg-orange-900 dark:hover:bg-orange-700 text-white"
         >
           Checkout
         </Button>
-      </Link>
+      </div>
     </div>
   );
 }
