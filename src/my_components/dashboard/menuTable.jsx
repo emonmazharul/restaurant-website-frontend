@@ -16,7 +16,7 @@ const MenuTable = ({ menu }) => (
         </thead>
         <tbody>
           {menu.map((item) => (
-            <tr key={item.id} className="border-b hover:bg-gray-50">
+            <tr key={item.id} className="border-b hover:bg-gray-50 dark:hover:bg-gray-800">
               <td className="p-2">{item.category}</td>
               <td className="p-2">{item.name}</td>
               <td className="p-2">£{item.price.toFixed(2)}</td>

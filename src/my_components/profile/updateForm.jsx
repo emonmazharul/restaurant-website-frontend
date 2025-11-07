@@ -51,13 +51,20 @@ export function UpdateForm({ updateUser }) {
       setBtnText("Update Profile");
       return;
     }
+
     if (editableUser.newPassword !== editableUser.newConfirmPassword) {
       setFormError("Both new passwords did not match!");
       setBtnText("Update Profile");
       return;
     }
 
-    const response = await updateUser(editableUser);
+    const nonEmptyValues = {password:editableUser.password};
+    // only add the value where the value is not empty or undefined;
+    keys.forEach(key => {
+      if(editableUser[key]) nonEmptyValues[key] = editableUser[key];
+    });
+
+    const response = await updateUser(nonEmptyValues);
     if (response.error) {
       setError(response.message);
       setBtnText("Update Profile");
@@ -86,7 +93,7 @@ export function UpdateForm({ updateUser }) {
         </p>
       </CardHeader>
       <CardContent>
-        <form className="space-y-4" onSubmit={handleUpdate}>
+        <form id="user-update-form" className="space-y-4" onSubmit={handleUpdate}>
           <div className="space-y-2">
             <Label htmlFor="fullName">Full Name</Label>
             <Input

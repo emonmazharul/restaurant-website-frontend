@@ -6,7 +6,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { DataContext } from "../../context/context";
 import { SuccessAlert, ErrorAlert } from "../login_alert";
-import { socket } from "../../socket/socket";
 
 export function Reservations() {
   const { actions, reservation } = useContext(DataContext);
@@ -46,14 +45,14 @@ export function Reservations() {
   return (
     <section
       id="reservations"
-      className="w-full bg-background px-4 my-8 md:my-10 sm:px-6 md:px-8"
+      className="w-full bg-background  backdrop-blur-xl px-4 my-8 md:my-10 sm:px-6 md:px-8"
     >
       <Card className="max-w-[800px] mx-auto shadow-lg rounded-3xl overflow-hidden">
         <CardContent className="p-8 md:p-12">
           {/* Heading */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center text-foreground mb-8">
+          <h1 className="text-3xl subpixel-antialiased sm:text-4xl md:text-5xl font-extrabold text-center text-foreground mb-8">
             Reserve a Table
-          </h2>
+          </h1>
 
           {/* Notes / Info */}
           <ul className="list-decimal list-inside text-foreground mb-10 space-y-2">
@@ -63,7 +62,7 @@ export function Reservations() {
           </ul>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form id="reservationForm" onSubmit={handleSubmit} className="space-y-6">
             {/* Name + Email */}
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1">

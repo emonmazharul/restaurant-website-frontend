@@ -20,13 +20,13 @@ export function MenuSection() {
   if (!menu.startar) return <MenuSkeleton />;
 
   return (
-    <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-20 flex flex-col items-center gap-10">
+    <section id="favourite-menu" className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-20 flex flex-col items-center gap-10">
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center tracking-tight">
         Customer Favourites
       </h2>
 
       {/* Table Wrapper (scrollable on mobile) */}
-      <div className="w-full overflow-x-auto rounded-xl shadow-sm border border-border/40">
+      <div className="table-parent w-full overflow-x-auto rounded-xl shadow-sm border border-border/40">
         <Table className="min-w-[700px] text-sm sm:text-base">
           <TableHeader>
             <TableRow className="bg-muted/60">

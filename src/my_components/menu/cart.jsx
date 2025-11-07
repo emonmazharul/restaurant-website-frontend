@@ -12,9 +12,9 @@ export function Cart({
 }) {
   const navigate = useNavigate();
   return (
-    <div className="lg:w-2/6 border rounded-2xl shadow-lg p-4 mt-4 lg:mt-0 lg:sticky lg:top-6 bg-white dark:bg-black">
+    <div id="cart" className="lg:w-2/6 border rounded-2xl shadow-lg p-4 mt-4 lg:mt-0 lg:sticky lg:top-6 bg-white dark:bg-black">
       <h2 className="text-2xl font-bold pb-2">Your Cart</h2>
-      <div className="space-y-3 max-h-[70vh] overflow-y-auto">
+      <div id="cart-items" className="space-y-3 max-h-[70vh] overflow-y-auto">
         {cart.length === 0 ? (
           <p className="text-gray-500">Cart is empty</p>
         ) : (
@@ -68,10 +68,11 @@ export function Cart({
       <div
         className="border border-orange-100 shadow-sm bg-orange-50 dark:bg-orange-100 rounded-lg p-4 mt-4 flex items-center justify-between"
       >
-        <p className="font-semibold text-lg dark:text-orange-700 text-orange-900">
+        <p id="cart-total-price" className="font-semibold text-lg dark:text-orange-700 text-orange-900">
           Total: £{cartTotal.toFixed(2)}
         </p>
         <Button
+          data-role="checkout button"
           onClick={() => navigate('/checkout')}
           disabled={cartTotal < miniumOrder}
           className="rounded-full px-5 bg-orange-700 dark:bg-orange-600  hover:bg-orange-900 dark:hover:bg-orange-700 text-white"

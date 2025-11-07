@@ -20,7 +20,7 @@ const ReservationsTable = ({ reservations }) => (
           {reservations.map((r) => (
             <tr
               key={r.id}
-              className={`border-b hover:bg-gray-50 ${
+              className={`border-b hover:bg-gray-50 dark:hover:bg-gray-800 ${
                 !r.confirmed ? "border-r-4 border-green-500" : ""
               }`}
             >

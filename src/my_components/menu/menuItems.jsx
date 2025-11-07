@@ -12,6 +12,7 @@ export function MenuItems({
     <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-2 gap-6 lg:w-3/6">
       {menu[activeCategory]?.map((item) => (
         <div
+          id={item.category + 'Category'}
           key={item.id}
           className="border rounded-2xl shadow hover:shadow-lg flex flex-col"
         >
@@ -36,6 +37,7 @@ export function MenuItems({
             <div className="flex justify-between items-center mt-4">
               <span className="font-bold">£{item.price}</span>
               <Button
+                data-item={item.name}
                 size="sm"
                 onClick={() => handleCart({ ...item, quantity: 1 })}
               >
