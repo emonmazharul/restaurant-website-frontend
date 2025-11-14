@@ -8,9 +8,42 @@ const images = [
   'https://images.unsplash.com/photo-1708793873401-e8c6c153b76a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8aW5kaWFuJTIwY3VycnklMjBmb29kfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500',
   'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8cGFydHklMjBwZW9wbGV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500',
   'https://images.unsplash.com/photo-1516554646385-7642248096d1?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8d2FpdGVyfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500',
-  
+  'https://images.unsplash.com/photo-1579027989536-b7b1f875659b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fHJlc3RhdXJhbnR8ZW58MHx8MHx8fDA%3D'
 ]
+
 export function HeroSection() {
+  return <main style={{
+    backgroundImage:`url(${images[6]})`,
+    backgroundPosition:'right',
+    backgroundAttachment:'scroll',
+    backgroundRepeat:'no-repeat',
+    backgroundSize:'contain',
+  }}>
+        <div className="max-w-2/3 py-10  z-10  flex flex-col-reverse md:flex-row items-center justify-between  sm:px-6 md:px-0  gap-12 md:gap-8">
+              <div  className="w-2/3 px-10 py-20 space-y-6">
+                <h1 className="text-3xl text-center md:text-left sm:text-4xl md:text-5xl lg:text-4xl font-extrabold leading-tight tracking-tight text-foreground mx-auto md:mx-0">
+                  Authentic Indian Cuisine in Your Area, Your Restaurant
+                </h1>
+
+                <p className="text-base md:text-xl text-muted-foreground max-w-xl mx-auto">
+                  Experience the vibrant flavors of India with our freshly prepared
+                  curries, sizzling tandoori, and warm hospitality.
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-center pt-2">
+                  <Button size="lg" asChild>
+                    <Link to="/menu">View Menu</Link>
+                  </Button>
+                  <Button size="lg" variant="outline" asChild>
+                    <a href="/#reservations">Book a Table</a>
+                  </Button>
+                </div>
+            </div>
+        </div>
+  </main>
+}
+
+export function HeroSection2() {
   return (
     <main id="hero_section"  className="relative w-full">
       {/* <div id="main-shadow" className="absolute w-full  backdrop-blur-xs h-full  z-0 right-0"></div> */}

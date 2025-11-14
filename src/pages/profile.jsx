@@ -5,6 +5,9 @@ import { ProfileComponent } from "../my_components/profile/profile";
 
 export default function ProfilePage() {
   const { user, actions } = useContext(DataContext);
+  if(user.isUserDataLoading === true) return <h1 className="text-center text-3xl mx-auto py-10">
+      Loading...
+  </h1>
   return user.isAuthenticated ? (
     <ProfileComponent
       profile={user}

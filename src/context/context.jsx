@@ -7,6 +7,7 @@ export function ContextComponent({ children }) {
   const [menu, setMenu] = useState({});
   const [user, setUser] = useState({
     isAuthenticated: false,
+    isUserDataLoading:true,
     error: {},
     success: {},
   });
@@ -122,6 +123,7 @@ export function ContextComponent({ children }) {
       if (response.status !== 200) {
         setUser({
           ...user,
+          isUserDataLoading:false,
           error: {},
           success: {},
         });
@@ -129,6 +131,7 @@ export function ContextComponent({ children }) {
       }
       setUser({
         ...user,
+        isUserDataLoading:false,
         isAuthenticated: true,
         data: data.data,
         error: {},
@@ -136,6 +139,10 @@ export function ContextComponent({ children }) {
       });
     } catch (e) {
       // console.log(e);
+      setUser({
+        ...user,
+        isUserDataLoading:false,
+      })
     }
   };
 
