@@ -173,7 +173,7 @@ export function ContextComponent({ children }) {
       return data;
     } catch (e) {
       return {
-        error: "sever errro",
+        error: "sever error",
         message: "Failed to login. Please try again",
       };
     }

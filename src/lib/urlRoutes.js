@@ -1,4 +1,4 @@
-const url = "http://localhost:5000";
+const url = "/api";
 export const urlRoutes = {
   adminUrls: {
     adminDataUrl: url + "/admin",

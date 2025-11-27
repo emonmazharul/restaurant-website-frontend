@@ -180,7 +180,6 @@ export function AdminContextComponent({ children }) {
         credentials: "include",
       });
       if (response.status !== 200) {
-        console.log("could not fetch sale report");
         return;
       }
       const { data } = await response.json();

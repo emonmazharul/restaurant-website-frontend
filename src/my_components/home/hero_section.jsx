@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import bgImage from "../../assets/main-bg.avif";
+
 const images = [
   'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVzdGF1cmFudHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500',
   'https://plus.unsplash.com/premium_photo-1661883237884-263e8de8869b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVzdGF1cmFudHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500',
@@ -12,36 +13,48 @@ const images = [
 ]
 
 export function HeroSection() {
-  return <main style={{
-    backgroundImage:`url(${images[6]})`,
-    backgroundPosition:'right',
-    backgroundAttachment:'scroll',
-    backgroundRepeat:'no-repeat',
-    backgroundSize:'contain',
-  }}>
-        <div className="max-w-2/3 py-10  z-10  flex flex-col-reverse md:flex-row items-center justify-between  sm:px-6 md:px-0  gap-12 md:gap-8">
-              <div  className="w-2/3 px-10 py-20 space-y-6">
-                <h1 className="text-3xl text-center md:text-left sm:text-4xl md:text-5xl lg:text-4xl font-extrabold leading-tight tracking-tight text-foreground mx-auto md:mx-0">
-                  Authentic Indian Cuisine in Your Area, Your Restaurant
-                </h1>
+  return (
+    <section className="w-full bg-background">
+      <div className="max-w-[1200px] mx-auto flex flex-col-reverse md:flex-row items-center justify-between px-4 sm:px-6 md:px-8 py-16 md:py-20 lg:py-28 gap-12 md:gap-8">
+        {/* Left side - Text content */}
+        <div className="flex-1 text-center md:text-left space-y-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-extrabold leading-tight tracking-tight text-foreground max-w-xl mx-auto md:mx-0">
+            Authentic Indian Cuisine in Hatfield Heath, Bishop’s Stortford
+          </h1>
 
-                <p className="text-base md:text-xl text-muted-foreground max-w-xl mx-auto">
-                  Experience the vibrant flavors of India with our freshly prepared
-                  curries, sizzling tandoori, and warm hospitality.
-                </p>
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-md mx-auto md:mx-0">
+            Experience the vibrant flavors of India with our freshly prepared
+            curries, sizzling tandoori, and warm hospitality.
+          </p>
 
-                <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-center pt-2">
-                  <Button size="lg" asChild>
-                    <Link to="/menu">View Menu</Link>
-                  </Button>
-                  <Button size="lg" variant="outline" asChild>
-                    <a href="/#reservations">Book a Table</a>
-                  </Button>
-                </div>
-            </div>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-2">
+            <Button size="lg" asChild>
+              <Link to="/menu">View Menu</Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <a href="/#reservations">Book a Table</a>
+            </Button>
+          </div>
         </div>
-  </main>
+
+        {/* Right side - Image */}
+        <div className="flex-1 flex justify-center md:justify-end mb-0 md:mb-0">
+          <div className="relative w-full max-w-[85%] sm:max-w-[80%] md:max-w-[90%] lg:max-w-[500px]">
+            <img
+              src={bgImage}
+              alt="Delicious Indian curry served with rice and naan"
+              className="rounded-2xl shadow-xl object-cover w-full md:h-full h-auto"
+              loading="lazy"
+            />
+            {/* Subtle warm overlay for depth */}
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-t from-orange-600/20 via-transparent to-transparent pointer-events-none" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
+
 
 export function HeroSection2() {
   return (

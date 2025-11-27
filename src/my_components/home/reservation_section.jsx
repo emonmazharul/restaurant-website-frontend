@@ -47,7 +47,7 @@ export function Reservations() {
       id="reservations"
       className="w-full bg-background  backdrop-blur-xl px-4 my-8 md:my-10 sm:px-6 md:px-8"
     >
-      <Card className="max-w-[800px] mx-auto shadow-lg rounded-3xl overflow-hidden">
+      <Card className="max-w-[800px] mx-auto shadow-lg rounded-3xl overflow-hidden bg-[#f7f7f7] dark:bg-[#0F0F0F]">
         <CardContent className="p-8 md:p-12">
           {/* Heading */}
           <h1 className="text-3xl subpixel-antialiased sm:text-4xl md:text-5xl font-extrabold text-center text-foreground mb-8">

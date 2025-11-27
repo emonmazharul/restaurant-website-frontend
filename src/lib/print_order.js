@@ -1,7 +1,6 @@
 export function printOrder(order) {
   const orderDate = new Date(order.createdAt).toLocaleString();
   const cart = order.cart;
-  console.log(cart);
   const itemsHTML = cart
     .map(
       (item) => `
