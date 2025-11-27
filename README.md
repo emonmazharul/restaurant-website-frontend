@@ -1,18 +1,55 @@
-# React + Vite
+# My Indian Restaurant – Full-Stack Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a full-stack restaurant web application that allows users to order food online, reserve tables, create accounts, and make secure online payments.  
+The project includes a fully responsive frontend, a robust backend API, automated testing, and secure deployment using Nginx.
 
-Currently, two official plugins are available:
+🔗 **Live Website:** https://myindianrestaurant.shop/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🔗 **Backend Code:** https://github.com/emonmazharul/restaurant-website
 
-## React Compiler
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+---
 
-Note: This will impact Vite dev & build performances.
+## 🚀 Features
 
-## Expanding the ESLint configuration
+- 🍽 **Online Food Ordering System**
+- 📅 **Table Reservation**
+- 🔐 **User Authentication System**
+- 💳 **Stripe Online Payments**
+- 💵 **Cash on Delivery Option**
+- 📱 **Responsive UI for mobile & desktop**
+- 🧪 **Automated testing (Cypress & Jest)**
+- ⚡ **RESTful APIs with PostgreSQL + Drizzle ORM**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🛠 Tech Stack
+
+### **Frontend**
+- React  
+- TypeScript  
+- Tailwind CSS  
+- shadcn/ui  
+- Context API / Hooks  
+- Cypress (E2E Testing)
+
+### **Backend**
+- Node.js  
+- Express.js  
+- PostgreSQL  
+- Drizzle ORM  
+- Jest (Unit Testing)
+
+### **Deployment**
+- Nginx Reverse Proxy  
+- VPS Deployment  
+- PM2 (optional, if you used it)  
+- SSL Certificate (Let’s Encrypt / Certbot)
+
+---
+
+## 📦 Installation & Setup
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/emonmazharul/restaurant-website-frontend
