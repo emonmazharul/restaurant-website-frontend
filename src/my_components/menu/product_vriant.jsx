@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 
 export function ProductVariant(props) {
+  const {category,categoryId,variants} = props
+  
   const [selectedVariant, changeSelectedVariant] = useState({
     variant: "Chicken",
     price: 10.5,
@@ -13,19 +15,19 @@ export function ProductVariant(props) {
       variant: newVariant.variant,
       price: newVariant.price,
     });
-    props.changeMenuVariant(props.category, props.categoryId, newVariant);
+    props.changeMenuVariant(category, categoryId, newVariant);
   };
-  const variantObject = JSON.parse(props.variants);
   return (
     <div className="md:my-2 text-left text-indigo-500">
-      {variantObject.info ? (
-        <span>{variantObject.info}</span>
+      {variants.info ? (
+        <span>{variants.info}</span>
       ) : (
         <div className="flex flex-wrap gap-2">
-          {variantObject.map((item, index) => {
+          {variants.map((item, index) => {
             return (
               <div key={index}>
                 <Checkbox
+                  data-variant={item.vairant + '-variant'}
                   id={item.vairant}
                   checked={selectedVariant.variant == item.variant}
                   onCheckedChange={() => {

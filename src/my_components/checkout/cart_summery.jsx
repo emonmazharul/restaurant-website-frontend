@@ -17,7 +17,7 @@ export function CartSummery({ cart, totalPrice, orderType }) {
         <div className="my-3 md:my-4">
           <Button
             onClick={() => navigate("/menu")}
-            className="hover:bg-gray-200"
+            className="hover:bg-gray-200 dark:hover:bg-gray-700"
             variant="secondary"
             style={{ cursor: "pointer" }}
           >
@@ -29,7 +29,7 @@ export function CartSummery({ cart, totalPrice, orderType }) {
       </CardHeader>
       <CardContent className="space-y-4">
         {cart.length === 0 ? (
-          <p className="text-sm text-gray-500">Your cart is empty.</p>
+          <p id="empty-cart-notice" className="text-sm text-gray-500">Your cart is empty.</p>
         ) : (
           cart.map((item) => (
             <div key={item.id} className="flex justify-between border-b pb-2">
@@ -45,14 +45,16 @@ export function CartSummery({ cart, totalPrice, orderType }) {
       </CardContent>
       <CardFooter className="flex justify-between items-center border-t pt-4">
         <div className="text-left">
-          {orderType === "delivery" && (
-            <span className="text-foreground text-sm">
+          { orderType === "delivery" && cart.length > 0 ? (
+            <span id="delivery-charge-notice" className="text-foreground text-sm">
               Including delivery charge
             </span>
-          )}
-          <p className="font-semibold">Total</p>
+          ): null}
+        <p className="font-semibold">Total</p>
         </div>
-        <p className="text-lg font-bold">£{totalPrice.toFixed(2)}</p>
+        {
+          cart.length && <p className="text-lg font-bold"> {totalPrice.toFixed(2)} </p>
+        }
       </CardFooter>
     </Card>
   );

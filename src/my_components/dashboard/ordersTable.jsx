@@ -3,6 +3,7 @@ import { Button } from "../../components/ui/button";
 import { ActionDialog } from "./dialog";
 
 const OrdersTable = ({ orders }) => {
+  console.log(orders);
   return (
     <Card>
       <CardHeader>
@@ -25,7 +26,7 @@ const OrdersTable = ({ orders }) => {
             {orders.map((order) => (
               <tr
                 key={order.id}
-                className={`border-b hover:bg-gray-50 ${
+                className={`border-b hover:bg-gray-50 dark:hover:bg-gray-800 ${
                   !order.checkedByAdmin ? "border-r-4 border-green-500" : ""
                 }`}
               >
@@ -34,14 +35,14 @@ const OrdersTable = ({ orders }) => {
                 <td
                   className="p-2"
                   style={{
-                    backgroundColor:
-                      new Date(order.createdAt).toDateString() ===
+                    borderBottom:
+                      new Date(order.created_at).toDateString() ===
                       new Date().toDateString()
-                        ? "#f3f4f6"
+                        ? "2px solid yellogreen"
                         : "",
                   }}
                 >
-                  {new Date(order.createdAt).toDateString()}
+                  {new Date(order.created_at).toDateString()}
                 </td>
                 <td className="p-2">{order.orderType}</td>
                 <td className="p-2">{order.paymentMethod}</td>

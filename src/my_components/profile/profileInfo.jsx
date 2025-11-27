@@ -21,16 +21,16 @@ export function ProfileInfo({ profile }) {
       </CardHeader>
       <CardContent className="space-y-4">
         <p>
-          <strong>Email:</strong> {profile.data.email}
+          <strong data-slot="email">Email:</strong> {profile.data.email}
         </p>
         <p>
-          <strong>Phone:</strong> {profile.data.phone}
+          <strong data-slot="phone">Phone:</strong> {profile.data.phone}
         </p>
         <p>
-          <strong>Address:</strong> {profile.data.fullAddress}
+          <strong data-slot="fullAddress">Address:</strong> {profile.data.fullAddress}
         </p>
         <p>
-          <strong>Postcode:</strong> {profile.data.postCode}
+          <strong data-slot="postCode">Postcode:</strong> {profile.data.postCode}
         </p>
       </CardContent>
     </Card>

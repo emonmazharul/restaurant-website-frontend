@@ -1,14 +1,13 @@
 export function printOrder(order) {
   const orderDate = new Date(order.createdAt).toLocaleString();
-  const cart = JSON.parse(order.cart);
-
+  const cart = order.cart;
   const itemsHTML = cart
     .map(
       (item) => `
         <tr>
           <td>${item.name}</td>
           <td>${item.quantity}</td>
-          <td>£${item.price.toFixed(2)}</td>
+          <td>£${item.price}</td>
         </tr>
       `,
     )

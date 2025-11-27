@@ -6,7 +6,7 @@ export function EmptyCart() {
   const navigate = useNavigate();
 
   return (
-    <Card className="shadow-md flex-1">
+    <Card id="checkout-empty-card" className="shadow-md flex-1">
       <CardHeader>
         <CardTitle>You have empty cart</CardTitle>
       </CardHeader>

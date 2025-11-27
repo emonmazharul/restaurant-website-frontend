@@ -3,7 +3,7 @@ import { FaFacebookF, FaInstagram, FaTwitter } from "react-icons/fa";
 
 export function Footer() {
   return (
-    <footer className="w-full bg-gray-900 text-gray-200 py-12 mt-10 md:mt-0 px-4 sm:px-6 md:px-8">
+    <footer className="w-full bg-gray-950 bg text-gray-200 py-12 mt-10 md:mt-0 px-4 sm:px-6 md:px-8">
       <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between gap-10">
         {/* Brand & Description */}
         <div className="flex-1 space-y-4">

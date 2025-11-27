@@ -238,6 +238,7 @@ export function CheckoutForm({
           {/* Payment Buttons */}
           <div className="flex flex-col sm:flex-row gap-3">
             <Button
+              id="button-online"
               disabled={btnTextForOnlinePayment === "Loading..."} // if it is loading... then it will be disabled,
               type="submit"
               className="w-full sm:w-1/2"
@@ -246,6 +247,7 @@ export function CheckoutForm({
               {btnTextForOnlinePayment}
             </Button>
             <Button
+              id="button-cash"
               disabled={btnTextForCashPayment === "Loading..."} // if it is loading... then it will be disabled,
               type="submit"
               variant="outline"

@@ -1,3 +1,9 @@
+node_modules
+.env
+*.code-space
+.prettierignore
+.prettierrc
+
 # Logs
 logs
 *.log

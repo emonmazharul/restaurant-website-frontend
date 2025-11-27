@@ -86,7 +86,7 @@ export function ActionDialog({ order }) {
             <div>
               <h3 className="font-semibold text-lg mb-2">Ordered Dishes</h3>
               <div className="bg-muted rounded-lg p-3">
-                {JSON.parse(order.cart).map((dish, index) => (
+                {order.cart.map((dish, index) => (
                   <div
                     key={index}
                     className="flex justify-between py-2 border-b last:border-none text-sm"

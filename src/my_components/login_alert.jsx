@@ -4,7 +4,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 export function ErrorAlert({ errorMessage }) {
   return (
     <>
-      <Alert className="text-left" variant="destructive">
+      <Alert id="errorAlert" className="text-left" variant="destructive">
         <AlertCircleIcon />
         <AlertTitle>{errorMessage}</AlertTitle>
       </Alert>
@@ -14,7 +14,7 @@ export function ErrorAlert({ errorMessage }) {
 
 export function SuccessAlert({ successMessage }) {
   return (
-    <Alert className="text-left">
+    <Alert id="successAlert" className="text-left">
       <CheckCircle2Icon />
       <AlertTitle>{successMessage}</AlertTitle>
     </Alert>
